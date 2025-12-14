@@ -1,0 +1,5 @@
+{
+  "name": "Grandmaster Vision - Gemini Chess",
+  "description": "An advanced chess analysis tool combining Stockfish 16 calculation with Gemini 2.5 strategic reasoning. Features Multi-PV analysis, natural language move explanation, and consequence simulation.",
+  "requestFramePermissions": []
+}

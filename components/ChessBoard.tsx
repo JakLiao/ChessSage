@@ -5,7 +5,7 @@ import { EngineLine } from '../types';
 
 interface ChessBoardWrapperProps {
   game: Chess;
-  onPieceDrop: (sourceSquare: string, targetSquare: string) => boolean;
+  onPieceDrop: (args: { sourceSquare: string; targetSquare: string | null; piece?: string }) => boolean;
   orientation: 'white' | 'black';
   bestLines: EngineLine[];
   isPreviewing: boolean;
@@ -54,7 +54,13 @@ const ChessBoardWrapper: React.FC<ChessBoardWrapperProps> = ({
     <div className={`relative w-full aspect-square shadow-2xl rounded-sm overflow-hidden ${isPreviewing ? 'ring-4 ring-indigo-500/50' : ''}`}>
       <ChessboardAny 
         position={game.fen()} 
-        onPieceDrop={onPieceDrop}
+        onPieceDrop={(sourceSquare: string, targetSquare: string, piece: string) => {
+            console.log('[ChessBoardWrapper] react-chessboard onPieceDrop event:', { sourceSquare, targetSquare, piece });
+            // Adapting to object structure expected by the fixed makeMove in App.tsx
+            const result = onPieceDrop({ sourceSquare, targetSquare, piece });
+            console.log('[ChessBoardWrapper] Move validation result:', result);
+            return result;
+        }}
         boardOrientation={orientation}
         customArrows={customArrows}
         customDarkSquareStyle={{ backgroundColor: '#334155' }}
